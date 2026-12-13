@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Banking Management System</title>
+    <link rel="stylesheet" href="index.css">
+</head>
+<body>
+
+<div class="sidebar">
+    <h2>MyBank</h2>
+    <p class="subtitle">Management System</p>
+
+    <nav>
+        <button class="nav-btn active" data-page="dashboard">Dashboard</button>
+        <button class="nav-btn" data-page="accounts">Accounts</button>
+        <button class="nav-btn" data-page="transactions">Transactions</button>
+    </nav>
+
+    <p class="side-footer">University Project</p>
+</div>
+
+<main class="main">
+
+    <header>
+        <div>
+            <h1 id="pageTitle">Dashboard</h1>
+            <p>Welcome to Banking Management System</p>
+        </div>
+        <span class="admin">Admin Panel</span>
+    </header>
+
+    <section id="dashboard" class="page">
+
+        <div class="cards">
+            <div class="card">
+                <p>Total Accounts</p>
+                <h2 id="totalAccounts">0</h2>
+            </div>
+
+            <div class="card">
+                <p>Total Bank Balance</p>
+                <h2 id="totalBalance">৳0</h2>
+            </div>
+
+            <div class="card">
+                <p>Total Deposits</p>
+                <h2 id="totalDeposits">৳0</h2>
+            </div>
+
+            <div class="card">
+                <p>Total Withdrawals</p>
+                <h2 id="totalWithdrawals">৳0</h2>
+            </div>
+        </div>
+
+        <div class="panel">
+            <h2>Recent Transactions</h2>
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Account</th>
+                            <th>Type</th>
+                            <th>Amount</th>
+                            <th>Date</th>
+                        </tr>
+                    </thead>
+                    <tbody id="recentTransactions"></tbody>
+                </table>
+            </div>
+        </div>
+
+    </section>
+
+    <section id="accounts" class="page hidden">
+
+        <div class="panel">
+            <h2>Create New Account</h2>
+
+            <form id="accountForm">
+                <input id="name" placeholder="Customer Name" required>
+                <input id="email" type="email" placeholder="Email" required>
+                <input id="phone" placeholder="Phone Number" required>
+                <input id="initialDeposit" type="number"
+                    placeholder="Initial Deposit" min="0" step="0.01" required>
+
+                <button type="submit">Create Account</button>
+            </form>
+        </div>
+
+        <div class="panel">
+            <h2>All Bank Accounts</h2>
+
+            <input id="accountSearch"
+                placeholder="Search by name or account number...">
+
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Account No</th>
+                            <th>Name</th>
+                            <th>Email</th>
+                            <th>Phone</th>
+                            <th>Balance</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody id="accountList"></tbody>
+                </table>
+            </div>
+        </div>
+
+    </section>
+
+    <section id="transactions" class="page hidden">
+
+        <div class="panel">
+            <h2>Deposit / Withdraw / Transfer</h2>
+
+            <form id="transactionForm">
+
+                <select id="transactionType" required>
+                    <option value="Deposit">Deposit</option>
+                    <option value="Withdraw">Withdraw</option>
+                    <option value="Transfer">Transfer</option>
+                </select>
+
+                <input id="transactionAccount"
+                    placeholder="Account Number" required>
+
+                <input id="receiverAccount"
+                    placeholder="Receiver Account Number"
+                    class="hidden">
+
+                <input id="amount" type="number"
+                    placeholder="Amount" min="0.01"
+                    step="0.01" required>
+
+                <button type="submit">Submit Transaction</button>
+            </form>
+        </div>
+
+        <div class="panel">
+            <h2>Transaction History</h2>
+
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Transaction ID</th>
+                            <th>Account</th>
+                            <th>Type</th>
+                            <th>Amount</th>
+                            <th>Date</th>
+                        </tr>
+                    </thead>
+                    <tbody id="transactionList"></tbody>
+                </table>
+            </div>
+        </div>
+
+    </section>
+
+</main>
+
+<script src="index.js"></script>
+</body>
+</html>
